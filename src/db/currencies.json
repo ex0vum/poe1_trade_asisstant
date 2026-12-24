@@ -1,0 +1,698 @@
+[
+  {
+    "code": "GLBA",
+    "name": "Glassblower's Bauble"
+  },
+  {
+    "code": "GEPR",
+    "name": "Gemcutter's Prism"
+  },
+  {
+    "code": "STDE",
+    "name": "Stacked Deck"
+  },
+  {
+    "code": "DIVV",
+    "name": "Divine Vessel"
+  },
+  {
+    "code": "TRAN",
+    "name": "Orb of Transmutation"
+  },
+  {
+    "code": "ALTE",
+    "name": "Orb of Alteration"
+  },
+  {
+    "code": "AUGM",
+    "name": "Orb of Augmentation"
+  },
+  {
+    "code": "CHAN",
+    "name": "Orb of Chance"
+  },
+  {
+    "code": "ALCH",
+    "name": "Orb of Alchemy"
+  },
+  {
+    "code": "SCOU",
+    "name": "Orb of Scouring"
+  },
+  {
+    "code": "CHAO",
+    "name": "Chaos Orb"
+  },
+  {
+    "code": "REGA",
+    "name": "Regal Orb"
+  },
+  {
+    "code": "EXAL",
+    "name": "Exalted Orb"
+  },
+  {
+    "code": "DIVI",
+    "name": "Divine Orb"
+  },
+  {
+    "code": "BLES",
+    "name": "Blessed Orb"
+  },
+  {
+    "code": "VAAL",
+    "name": "Vaal Orb"
+  },
+  {
+    "code": "ANNU",
+    "name": "Orb of Annulment"
+  },
+  {
+    "code": "REGR",
+    "name": "Orb of Regret"
+  },
+  {
+    "code": "UNMA",
+    "name": "Orb of Unmaking"
+  },
+  {
+    "code": "CHRO",
+    "name": "Chromatic Orb"
+  },
+  {
+    "code": "FUSI",
+    "name": "Orb of Fusing"
+  },
+  {
+    "code": "JEWE",
+    "name": "Jeweller's Orb"
+  },
+  {
+    "code": "MIRR",
+    "name": "Mirror of Kalandra"
+  },
+  {
+    "code": "SACR",
+    "name": "Sacred Orb"
+  },
+  {
+    "code": "TEMO",
+    "name": "Tempering Orb"
+  },
+  {
+    "code": "TAIL",
+    "name": "Tailoring Orb"
+  },
+  {
+    "code": "ENKI",
+    "name": "Enkindling Orb"
+  },
+  {
+    "code": "INST",
+    "name": "Instilling Orb"
+  },
+  {
+    "code": "MRSH",
+    "name": "Mirror Shard"
+  },
+  {
+    "code": "SPEX",
+    "name": "Shaper's Exalted Orb"
+  },
+  {
+    "code": "EDEX",
+    "name": "Elder's Exalted Orb"
+  },
+  {
+    "code": "CREX",
+    "name": "Crusader's Exalted Orb"
+  },
+  {
+    "code": "RDEX",
+    "name": "Redeemer's Exalted Orb"
+  },
+  {
+    "code": "HUEX",
+    "name": "Hunter's Exalted Orb"
+  },
+  {
+    "code": "WLEX",
+    "name": "Warlord's Exalted Orb"
+  },
+  {
+    "code": "AWAK",
+    "name": "Awakener's Orb"
+  },
+  {
+    "code": "DOMI",
+    "name": "Orb of Dominance"
+  },
+  {
+    "code": "FRAC",
+    "name": "Fracturing Orb"
+  },
+  {
+    "code": "ANCI",
+    "name": "Ancient Orb"
+  },
+  {
+    "code": "HORI",
+    "name": "Orb of Horizons"
+  },
+  {
+    "code": "VECH",
+    "name": "Veiled Chaos Orb"
+  },
+  {
+    "code": "VEEX",
+    "name": "Veiled Exalted Orb"
+  },
+  {
+    "code": "RFOG",
+    "name": "Refracting Fog"
+  },
+  {
+    "code": "HLOK",
+    "name": "Hinekora's Lock"
+  },
+  {
+    "code": "REMI",
+    "name": "Reflecting Mist"
+  },
+  {
+    "code": "FLXE",
+    "name": "Flesh of Xesht"
+  },
+  {
+    "code": "REME",
+    "name": "Orb of Remembrance"
+  },
+  {
+    "code": "UNRA",
+    "name": "Orb of Unravelling"
+  },
+  {
+    "code": "INTE",
+    "name": "Orb of Intention"
+  },
+  {
+    "code": "MEMT",
+    "name": "Memory of Trauma"
+  },
+  {
+    "code": "MEMR",
+    "name": "Memory of Reverence"
+  },
+  {
+    "code": "MEML",
+    "name": "Memory of Loneliness"
+  },
+  {
+    "code": "EMLS",
+    "name": "Lesser Eldritch Ember"
+  },
+  {
+    "code": "EMGR",
+    "name": "Greater Eldritch Ember"
+  },
+  {
+    "code": "EMGD",
+    "name": "Grand Eldritch Ember"
+  },
+  {
+    "code": "EMEX",
+    "name": "Exceptional Eldritch Ember"
+  },
+  {
+    "code": "ICLS",
+    "name": "Lesser Eldritch Ichor"
+  },
+  {
+    "code": "ICGR",
+    "name": "Greater Eldritch Ichor"
+  },
+  {
+    "code": "ICGD",
+    "name": "Grand Eldritch Ichor"
+  },
+  {
+    "code": "ICEX",
+    "name": "Exceptional Eldritch Ichor"
+  },
+  {
+    "code": "CONF",
+    "name": "Orb of Conflict"
+  },
+  {
+    "code": "ELCH",
+    "name": "Eldritch Chaos Orb"
+  },
+  {
+    "code": "ELEX",
+    "name": "Eldritch Exalted Orb"
+  },
+  {
+    "code": "ELAN",
+    "name": "Eldritch Orb of Annulment"
+  },
+  {
+    "code": "TCHR",
+    "name": "Tainted Chromatic Orb"
+  },
+  {
+    "code": "TFUS",
+    "name": "Tainted Orb of Fusing"
+  },
+  {
+    "code": "TJEW",
+    "name": "Tainted Jeweller's Orb"
+  },
+  {
+    "code": "TCHA",
+    "name": "Tainted Chaos Orb"
+  },
+  {
+    "code": "TEXA",
+    "name": "Tainted Exalted Orb"
+  },
+  {
+    "code": "TMYT",
+    "name": "Tainted Mythic Orb"
+  },
+  {
+    "code": "TARM",
+    "name": "Tainted Armourer's Scrap"
+  },
+  {
+    "code": "TBLA",
+    "name": "Tainted Blacksmith's Whetstone"
+  },
+  {
+    "code": "TDTE",
+    "name": "Tainted Divine Teardrop"
+  },
+  {
+    "code": "VVOL",
+    "name": "Volatile Vaal Orb"
+  },
+  {
+    "code": "FOAU",
+    "name": "Foulborn Orb of Augmentation"
+  },
+  {
+    "code": "FREG",
+    "name": "Foulborn Regal Orb"
+  },
+  {
+    "code": "FOEX",
+    "name": "Foulborn Exalted Orb"
+  },
+  {
+    "code": "AFKU",
+    "name": "Allflame Ember of Kulemak"
+  },
+  {
+    "code": "AFRE",
+    "name": "Allflame Ember of Resplendence"
+  },
+  {
+    "code": "AFPR",
+    "name": "Allflame Ember of Propagation"
+  },
+  {
+    "code": "AFFL",
+    "name": "Allflame Ember of Flesh"
+  },
+  {
+    "code": "AFWI",
+    "name": "Allflame Ember of the Wildwood"
+  },
+  {
+    "code": "AFET",
+    "name": "Allflame Ember of the Ethereal"
+  },
+  {
+    "code": "AFGI",
+    "name": "Allflame Ember of the Gilded"
+  },
+  {
+    "code": "AFTO",
+    "name": "Allflame Ember of Toads"
+  },
+  {
+    "code": "AFCL",
+    "name": "Allflame Ember of the Cloister"
+  },
+  {
+    "code": "AFMU",
+    "name": "Allflame Ember of the Multitude"
+  },
+  {
+    "code": "AFDI",
+    "name": "Allflame Ember of the Divine"
+  },
+  {
+    "code": "MCPR",
+    "name": "Maven's Chisel of Procurement"
+  },
+  {
+    "code": "MCPL",
+    "name": "Maven's Chisel of Proliferation"
+  },
+  {
+    "code": "MCDI",
+    "name": "Maven's Chisel of Divination"
+  },
+  {
+    "code": "MCTH",
+    "name": "Maven's Chisel of Threads"
+  },
+  {
+    "code": "MCAV",
+    "name": "Maven's Chisel of Avarice"
+  },
+  {
+    "code": "FRAY",
+    "name": "Frayed Thread"
+  },
+  {
+    "code": "EXPT",
+    "name": "Expedition Thread"
+  },
+  {
+    "code": "ABYT",
+    "name": "Abyss Thread"
+  },
+  {
+    "code": "BRET",
+    "name": "Breach Thread"
+  },
+  {
+    "code": "RITT",
+    "name": "Ritual Thread"
+  },
+  {
+    "code": "ULTT",
+    "name": "Ultimatum Thread"
+  },
+  {
+    "code": "LEGT",
+    "name": "Legion Thread"
+  },
+  {
+    "code": "BLIT",
+    "name": "Blight Thread"
+  },
+  {
+    "code": "BEST",
+    "name": "Bestiary Thread"
+  },
+  {
+    "code": "BETR",
+    "name": "Betrayal Thread"
+  },
+  {
+    "code": "INCT",
+    "name": "Incursion Thread"
+  },
+  {
+    "code": "SCIN",
+    "name": "Soul Core of Intellect"
+  },
+  {
+    "code": "SCMI",
+    "name": "Soul Core of Might"
+  },
+  {
+    "code": "SCFI",
+    "name": "Soul Core of Finesse"
+  },
+  {
+    "code": "SCIS",
+    "name": "Soul Core of Instability"
+  },
+  {
+    "code": "ASAB",
+    "name": "Lightless Astrolabe"
+  },
+  {
+    "code": "ASBR",
+    "name": "Grasping Astrolabe"
+  },
+  {
+    "code": "ASRI",
+    "name": "Nameless Astrolabe"
+  },
+  {
+    "code": "ASBL",
+    "name": "Fungal Astrolabe"
+  },
+  {
+    "code": "ASUL",
+    "name": "Chaotic Astrolabe"
+  },
+  {
+    "code": "ASLE",
+    "name": "Timeless Astrolabe"
+  },
+  {
+    "code": "ASEX",
+    "name": "Runic Astrolabe"
+  },
+  {
+    "code": "ASSY",
+    "name": "Immortal Astrolabe"
+  },
+  {
+    "code": "ASBE",
+    "name": "Feral Astrolabe"
+  },
+  {
+    "code": "ASIN",
+    "name": "Royal Astrolabe"
+  },
+  {
+    "code": "WCLF",
+    "name": "Wild Crystallised Lifeforce"
+  },
+  {
+    "code": "VCLF",
+    "name": "Vivid Crystallised Lifeforce"
+  },
+  {
+    "code": "PCLF",
+    "name": "Primal Crystallised Lifeforce"
+  },
+  {
+    "code": "SCLF",
+    "name": "Sacred Crystallised Lifeforce"
+  },
+  {
+    "code": "CRAN",
+    "name": "Crystallised Rancour"
+  },
+  {
+    "code": "SCOR",
+    "name": "Scorched Fossil"
+  },
+  {
+    "code": "FRIG",
+    "name": "Frigid Fossil"
+  },
+  {
+    "code": "METL",
+    "name": "Metallic Fossil"
+  },
+  {
+    "code": "JAGG",
+    "name": "Jagged Fossil"
+  },
+  {
+    "code": "ABER",
+    "name": "Aberrant Fossil"
+  },
+  {
+    "code": "PRIS",
+    "name": "Pristine Fossil"
+  },
+  {
+    "code": "DENS",
+    "name": "Dense Fossil"
+  },
+  {
+    "code": "CORR",
+    "name": "Corroded Fossil"
+  },
+  {
+    "code": "PRIF",
+    "name": "Prismatic Fossil"
+  },
+  {
+    "code": "AETH",
+    "name": "Aetheric Fossil"
+  },
+  {
+    "code": "SERR",
+    "name": "Serrated Fossil"
+  },
+  {
+    "code": "LUCE",
+    "name": "Lucent Fossil"
+  },
+  {
+    "code": "SHUD",
+    "name": "Shuddering Fossil"
+  },
+  {
+    "code": "BOUN",
+    "name": "Bound Fossil"
+  },
+  {
+    "code": "OPUL",
+    "name": "Opulent Fossil"
+  },
+  {
+    "code": "DEFT",
+    "name": "Deft Fossil"
+  },
+  {
+    "code": "FUND",
+    "name": "Fundamental Fossil"
+  },
+  {
+    "code": "FACE",
+    "name": "Faceted Fossil"
+  },
+  {
+    "code": "BLST",
+    "name": "Bloodstained Fossil"
+  },
+  {
+    "code": "HOLL",
+    "name": "Hollow Fossil"
+  },
+  {
+    "code": "FRAF",
+    "name": "Fractured Fossil"
+  },
+  {
+    "code": "GLYP",
+    "name": "Glyphic Fossil"
+  },
+  {
+    "code": "TANG",
+    "name": "Tangled Fossil"
+  },
+  {
+    "code": "SANC",
+    "name": "Sanctified Fossil"
+  },
+  {
+    "code": "GILD",
+    "name": "Gilded Fossil"
+  },
+  {
+    "code": "ABRA",
+    "name": "Abrasive Catalyst"
+  },
+  {
+    "code": "ACCE",
+    "name": "Accelerating Catalyst"
+  },
+  {
+    "code": "FERT",
+    "name": "Fertile Catalyst"
+  },
+  {
+    "code": "IMBU",
+    "name": "Imbued Catalyst"
+  },
+  {
+    "code": "INTR",
+    "name": "Intrinsic Catalyst"
+  },
+  {
+    "code": "NOXI",
+    "name": "Noxious Catalyst"
+  },
+  {
+    "code": "PRIC",
+    "name": "Prismatic Catalyst"
+  },
+  {
+    "code": "TEMC",
+    "name": "Tempering Catalyst"
+  },
+  {
+    "code": "TURB",
+    "name": "Turbulent Catalyst"
+  },
+  {
+    "code": "UNST",
+    "name": "Unstable Catalyst"
+  },
+  {
+    "code": "CLEA",
+    "name": "Clear Oil"
+  },
+  {
+    "code": "SEPI",
+    "name": "Sepia Oil"
+  },
+  {
+    "code": "AMBE",
+    "name": "Amber Oil"
+  },
+  {
+    "code": "VERD",
+    "name": "Verdant Oil"
+  },
+  {
+    "code": "TEAL",
+    "name": "Teal Oil"
+  },
+  {
+    "code": "AZUR",
+    "name": "Azure Oil"
+  },
+  {
+    "code": "INDI",
+    "name": "Indigo Oil"
+  },
+  {
+    "code": "VIOL",
+    "name": "Violet Oil"
+  },
+  {
+    "code": "CRIM",
+    "name": "Crimson Oil"
+  },
+  {
+    "code": "BLAC",
+    "name": "Black Oil"
+  },
+  {
+    "code": "OPAL",
+    "name": "Opalescent Oil"
+  },
+  {
+    "code": "SILV",
+    "name": "Silver Oil"
+  },
+  {
+    "code": "GOLD",
+    "name": "Golden Oil"
+  },
+  {
+    "code": "TOIL",
+    "name": "Tainted Oil"
+  },
+  {
+    "code": "REFL",
+    "name": "Reflective Oil"
+  },
+  {
+    "code": "PRIO",
+    "name": "Prismatic Oil"
+  }
+]
