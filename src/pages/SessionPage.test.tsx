@@ -246,4 +246,265 @@ describe('SessionPage: жизненный цикл и остатки', () => {
     expect(screen.queryByRole('button', { name: 'Завершить сессию' })).not.toBeInTheDocument()
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
+
+  it('подставляет остаток отдаваемой валюты кнопкой MAX для обоих направлений', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.click(screen.getByRole('button', { name: 'MAX' }))
+    expect(screen.getByLabelText('Количество (CHAO)')).toHaveValue('1000')
+
+    fireEvent.change(screen.getByLabelText('Направление'), { target: { value: '2-to-1' } })
+    const amountInput = screen.getByLabelText('Количество (DIVI)')
+    expect(amountInput).toHaveValue('10')
+
+    fireEvent.change(amountInput, { target: { value: '' } })
+    fireEvent.click(screen.getByRole('button', { name: 'MAX' }))
+    expect(amountInput).toHaveValue('10')
+  })
+
+  it('очищает введённое вручную количество при смене направления', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '60' } })
+    fireEvent.change(screen.getByLabelText('Направление'), { target: { value: '2-to-1' } })
+
+    expect(screen.getByLabelText('Количество (DIVI)')).toHaveValue('')
+  })
+
+  it('ручной ввод после MAX снова считается ручным при смене направления', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.click(screen.getByRole('button', { name: 'MAX' }))
+    expect(screen.getByLabelText('Количество (CHAO)')).toHaveValue('1000')
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '60' } })
+    fireEvent.change(screen.getByLabelText('Направление'), { target: { value: '2-to-1' } })
+
+    expect(screen.getByLabelText('Количество (DIVI)')).toHaveValue('')
+  })
+
+  it('заменяет значение после MAX остатком новой валюты при смене направления', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.click(screen.getByRole('button', { name: 'MAX' }))
+    expect(screen.getByLabelText('Количество (CHAO)')).toHaveValue('1000')
+    fireEvent.change(screen.getByLabelText('Направление'), { target: { value: '2-to-1' } })
+
+    expect(screen.getByLabelText('Количество (DIVI)')).toHaveValue('10')
+  })
+
+  it('заполняет пустое поле остатком новой валюты при смене направления', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+    expect(screen.getByLabelText('Количество (CHAO)')).toHaveValue('')
+
+    fireEvent.change(screen.getByLabelText('Направление'), { target: { value: '2-to-1' } })
+
+    expect(screen.getByLabelText('Количество (DIVI)')).toHaveValue('10')
+  })
+
+  it('не даёт сменить направление на валюту с нулевым остатком', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 0,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '60' } })
+    const directionSelect = screen.getByLabelText('Направление')
+    expect(screen.getByRole('option', { name: /DIVI → CHAO/ })).toBeDisabled()
+    fireEvent.change(directionSelect, { target: { value: '2-to-1' } })
+
+    expect(directionSelect).toHaveValue('1-to-2')
+    expect(screen.getByLabelText('Количество (CHAO)')).toHaveValue('60')
+  })
+
+  it('MAX подставляет обновлённый остаток после создания сделки', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '600' } })
+    fireEvent.change(screen.getByLabelText(/Коэффициент/), { target: { value: '60:1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Добавить сделку' }))
+
+    await waitFor(() => expect(balanceValue('CHAO')).toBe('400'))
+    fireEvent.click(screen.getByRole('button', { name: 'MAX' }))
+    expect(screen.getByLabelText('Количество (CHAO)')).toHaveValue('400')
+  })
+
+  it('нажатие MAX не отправляет форму и не создаёт сделку', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 1000,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '60' } })
+    fireEvent.change(screen.getByLabelText(/Коэффициент/), { target: { value: '60:1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'MAX' }))
+
+    expect(screen.getByLabelText('Количество (CHAO)')).toHaveValue('1000')
+    expect(screen.getByText('Сделок пока нет.')).toBeInTheDocument()
+    expect(await listDealsBySession(session.id)).toHaveLength(0)
+  })
+
+  it('при нулевом остатке отдаваемой валюты кнопка MAX недоступна', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 0,
+      balance2: 10,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    const maxButton = screen.getByRole('button', { name: 'MAX' })
+    expect(maxButton).toBeDisabled()
+    const amountInput = screen.getByLabelText('Количество (CHAO)')
+    fireEvent.click(maxButton)
+    expect(amountInput).toHaveValue('')
+    expect(screen.getByRole('option', { name: /CHAO → DIVI/ })).toBeDisabled()
+
+    fireEvent.change(screen.getByLabelText('Направление'), { target: { value: '2-to-1' } })
+    expect(screen.getByRole('button', { name: 'MAX' })).toBeEnabled()
+    expect(screen.getByLabelText('Количество (DIVI)')).toHaveValue('10')
+  })
+
+  it('автоматически переключает направление на доступное после создания сделки', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 10,
+      balance2: 20,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '10' } })
+    fireEvent.change(screen.getByLabelText(/Коэффициент/), { target: { value: '10:1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Добавить сделку' }))
+
+    await waitFor(() => expect(balanceValue('CHAO')).toBe('0'))
+    expect(screen.getByLabelText('Направление')).toHaveValue('2-to-1')
+    expect(screen.getByRole('option', { name: /CHAO → DIVI/ })).toBeDisabled()
+    expect(screen.getByLabelText('Количество (DIVI)')).toHaveValue('20')
+    expect(screen.getByRole('button', { name: 'MAX' })).toBeEnabled()
+  })
+
+  it('делает кнопку добавления сделки неактивной, если недоступны оба направления', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 10,
+      balance2: 0,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '10' } })
+    fireEvent.change(screen.getByLabelText(/Коэффициент/), { target: { value: '10:1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Добавить сделку' }))
+
+    await waitFor(() => expect(balanceValue('CHAO')).toBe('0'))
+    expect(balanceValue('DIVI')).toBe('0')
+    expect(screen.getByLabelText('Направление')).toHaveValue('1-to-2')
+    expect(screen.getByRole('option', { name: /CHAO → DIVI/ })).toBeDisabled()
+    expect(screen.getByRole('option', { name: /DIVI → CHAO/ })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Добавить сделку' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'MAX' })).toBeDisabled()
+  })
+
+  it('снова разрешает направление после отмены сделки, вернувшей остаток валюты', async () => {
+    const draft = await createDraft({
+      currency1: 'CHAO',
+      currency2: 'DIVI',
+      balance1: 10,
+      balance2: 20,
+    })
+    const session = await startSession(draft.id, '2026-12-23T10:00:00.000Z')
+
+    renderSession(session.id)
+    await screen.findByRole('heading', { name: 'Торговая сессия' })
+
+    fireEvent.change(screen.getByLabelText('Количество (CHAO)'), { target: { value: '10' } })
+    fireEvent.change(screen.getByLabelText(/Коэффициент/), { target: { value: '10:1' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Добавить сделку' }))
+
+    await waitFor(() => expect(balanceValue('CHAO')).toBe('0'))
+    expect(screen.getByLabelText('Направление')).toHaveValue('2-to-1')
+    expect(screen.getByRole('option', { name: /CHAO → DIVI/ })).toBeDisabled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Отменить' }))
+
+    await waitFor(() => expect(balanceValue('CHAO')).toBe('10'))
+    expect(screen.getByRole('option', { name: /CHAO → DIVI/ })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'MAX' })).toBeEnabled()
+  })
 })
